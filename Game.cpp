@@ -31,6 +31,8 @@ void Game::Reset()
 		brick.color = ConsoleColor::DarkCyan;
 		bricks.push_back(brick);
 	}
+
+	lost = false;
 }
 
 void Game::ResetBall()
@@ -79,12 +81,20 @@ void Game::Render() const
 
 	//Win Text
 	if (bricks.empty()) {
-		const char* winmsg = "You Win!Press 'R' to Play Again.";
+		const char* winmsg = "You Win! Press 'R' to Play Again.";
 		Console::SetCursorPosition((WINDOW_WIDTH - (int)strlen(winmsg)) / 2, WINDOW_HEIGHT / 2);
 		Console::ForegroundColor(ConsoleColor::White);
 		std::cout << winmsg;
 		Console::ResetColor();
 	}
+	else if (lost) {
+		const char* winmsg = "You Lose. Press 'R' to Play Again.";
+		Console::SetCursorPosition((WINDOW_WIDTH - (int)strlen(winmsg)) / 2, WINDOW_HEIGHT / 2);
+		Console::ForegroundColor(ConsoleColor::White);
+		std::cout << winmsg;
+		Console::ResetColor();
+	}
+	
 
 	Console::Lock(false);
 }
@@ -118,4 +128,8 @@ void Game::CheckCollision()
 	}
 
 	// TODO #7 - If ball touches bottom of window, pause ball and display (render) defeat text with R to reset
+	if (ball.y_position + ball.y_velocity >= WINDOW_HEIGHT - 1) {
+		ball.moving = false;
+		lost = true;
+	}
 }
