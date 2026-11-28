@@ -77,6 +77,15 @@ void Game::Render() const
 	for (const Box& brick : bricks)
 	brick.Draw();
 
+	//Win Text
+	if (bricks.empty()) {
+		const char* winmsg = "You Win!Press 'R' to Play Again.";
+		Console::SetCursorPosition((WINDOW_WIDTH - (int)strlen(winmsg)) / 2, WINDOW_HEIGHT / 2);
+		Console::ForegroundColor(ConsoleColor::White);
+		std::cout << winmsg;
+		Console::ResetColor();
+	}
+
 	Console::Lock(false);
 }
 
@@ -98,6 +107,9 @@ void Game::CheckCollision()
 	}
 
 	// TODO #6 - If no bricks remain, pause ball and display (render) victory text with R to reset
+	if (bricks.empty()) {
+		ball.moving = false;
+	}
 
 
 	if (paddle.Contains(ball.x_position + ball.x_velocity, ball.y_velocity + ball.y_position))
