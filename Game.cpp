@@ -28,7 +28,7 @@ void Game::Reset()
 		brick.x_position = i * (WINDOW_WIDTH / 5);
 		brick.y_position = 5;
 		brick.doubleThick = true;
-		brick.color = ConsoleColor::DarkGreen;
+		brick.color = ConsoleColor::DarkCyan;
 		bricks.push_back(brick);
 	}
 }
@@ -90,7 +90,10 @@ void Game::CheckCollision()
 			ball.y_velocity *= -1;
 
 			// TODO #5 - If the ball hits the same brick 3 times (color == black), remove it from the vector
+			if (bricks[i].color == ConsoleColor::Black)
+				bricks.erase(bricks.begin() + i);
 
+			break;
 		}
 	}
 
