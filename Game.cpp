@@ -29,15 +29,15 @@ void Game::Reset()
 
 	for (int i = 0; i < numBricks; i++)
 	{
-		Box b;
-		b.width = brickWidth;
-		b.height = 2;
-		b.x_position = spacing + i * (brickWidth + spacing);
-		b.y_position = 5;
-		b.doubleThick = true;
-		b.color = ConsoleColor::DarkGreen;
+		Box bricks;
+		bricks.width = brickWidth;
+		bricks.height = 2;
+		bricks.x_position = spacing + i * (brickWidth + spacing);
+		bricks.y_position = 5;
+		bricks.doubleThick = true;
+		bricks.color = ConsoleColor::DarkGreen;
 
-		bricks.push_back(b);
+		bricks.push_back(bricks);
 	}
 
 }
@@ -83,8 +83,10 @@ void Game::Render() const
 	ball.Draw();
 
 	// TODO #3 - Update render to render all bricks
-	brick.Draw();
-
+	for (const Box& bricks : bricks)
+	{
+		bricks.Draw();
+	}
 	Console::Lock(false);
 }
 
