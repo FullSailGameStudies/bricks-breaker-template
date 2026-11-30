@@ -24,20 +24,21 @@ void Game::Reset()
 	bricks.clear();
 
 	int numBricks = 5;
-	int brickWidth = 10;
+	int bricksWidth = 10;
 	int spacing = (Console::WindowWidth() - (numBricks * bricksWidth)) / (numBricks + 1);
 
 	for (int i = 0; i < numBricks; i++)
 	{
-		Box bricks;
-		bricks.width = brickWidth;
-		bricks.height = 2;
-		bricks.x_position = spacing + i * (brickWidth + spacing);
-		bricks.y_position = 5;
-		bricks.doubleThick = true;
-		bricks.color = ConsoleColor::DarkGreen;
+		Box b;
+		b.width = bricksWidth;
+		b.height = 2;
+		b.x_position = spacing + i * (bricksWidth + spacing);
+		b.y_position = 5;
+		b.doubleThick = true;
+		b.color = ConsoleColor::DarkGreen;
 
-		bricks.push_back(bricks);
+		bricks.push_back(b);
+		
 	}
 
 }
@@ -93,13 +94,17 @@ void Game::Render() const
 void Game::CheckCollision()
 {
 	// TODO #4 - Update collision to check all bricks
-	if (brick.Contains(ball.x_position + ball.x_velocity, ball.y_position + ball.y_velocity))
-	{
-		brick.color = ConsoleColor(brick.color - 1);
-		ball.y_velocity *= -1;
-
+	for (size_t i = 0; i < bricks.size(); i++){
+		if (bricks[i].Contains(ball.x_position + ball.x_velocity, ball.y_position + ball.y_velocity))
+		{
+			bricks[i].color = ConsoleColor(bricks[i].color - 1);
+			ball.y_velocity *= -1;
+		}
 		// TODO #5 - If the ball hits the same brick 3 times (color == black), remove it from the vector
-
+		if (bricks[i].color == ConsoleColor::Black) {
+			bricks.erase(bricks.begin() + i);
+			i--;
+		}
 	}
 
 	// TODO #6 - If no bricks remain, pause ball and display (render) victory text with R to reset
