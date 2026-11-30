@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "Game.h"
+#include "Box.h"
 
 Game::Game()
 {
@@ -20,12 +21,25 @@ void Game::Reset()
 	ResetBall();
 
 	// TODO #2 - Add this brick and 4 more bricks to the vector
-	brick.width = 10;
-	brick.height = 2;
-	brick.x_position = 0;
-	brick.y_position = 5;
-	brick.doubleThick = true;
-	brick.color = ConsoleColor::DarkGreen;
+	bricks.clear();
+
+	int numBricks = 5;
+	int brickWidth = 10;
+	int spacing = (Console::WindowWidth() - (numBricks * bricksWidth)) / (numBricks + 1);
+
+	for (int i = 0; i < numBricks; i++)
+	{
+		Box b;
+		b.width = brickWidth;
+		b.height = 2;
+		b.x_position = spacing + i * (brickWidth + spacing);
+		b.y_position = 5;
+		b.doubleThick = true;
+		b.color = ConsoleColor::DarkGreen;
+
+		bricks.push_back(b);
+	}
+
 }
 
 void Game::ResetBall()
