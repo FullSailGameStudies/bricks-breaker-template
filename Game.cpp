@@ -29,7 +29,7 @@ void Game::Reset()
 		tempBrick.x_position = (i * 15);
 		tempBrick.y_position = 5;
 		tempBrick.doubleThick = true;
-		tempBrick.color = ConsoleColor::DarkGreen;
+		tempBrick.color = ConsoleColor::DarkCyan;
 
 		bricks.push_back(tempBrick);
 	}
@@ -80,6 +80,14 @@ void Game::Render() const
 		bricks[i].Draw();
 	}
 
+	if (bricks.size() == 0) {
+		Console::WordWrap((WINDOW_WIDTH / 2), (WINDOW_HEIGHT / 2), 33, "You Win! Press 'R' to Play Again");
+	}
+
+	if (ball.y_position > (paddle.y_position - 1)) {
+		Console::WordWrap((WINDOW_WIDTH / 2), (WINDOW_HEIGHT / 2), 34, "You Lose! Press 'R' to Play Again.");
+	}
+
 	Console::Lock(false);
 }
 
@@ -100,6 +108,10 @@ void Game::CheckCollision()
 	}
 
 	// TODO #6 - If no bricks remain, pause ball and display (render) victory text with R to reset
+	if (bricks.size() == 0) {
+		ball.x_velocity = 0;
+		ball.y_velocity = 0;
+	}
 
 
 	if (paddle.Contains(ball.x_position + ball.x_velocity, ball.y_velocity + ball.y_position))
@@ -108,4 +120,8 @@ void Game::CheckCollision()
 	}
 
 	// TODO #7 - If ball touches bottom of window, pause ball and display (render) defeat text with R to reset
+	if (ball.y_position > (paddle.y_position - 1)) {
+		ball.x_velocity = 0;
+		ball.y_velocity = 0;
+	}
 }
