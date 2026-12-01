@@ -20,12 +20,19 @@ void Game::Reset()
 	ResetBall();
 
 	// TODO #2 - Add this brick and 4 more bricks to the vector
-	brick.width = 10;
-	brick.height = 2;
-	brick.x_position = 0;
-	brick.y_position = 5;
-	brick.doubleThick = true;
-	brick.color = ConsoleColor::DarkGreen;
+
+	for (int count = 0; count < 5; count++) {
+
+
+		brick.width = 10;
+		brick.height = 2;
+		brick.x_position = count * 10;
+		brick.y_position = 5;
+		brick.doubleThick = true;
+		brick.color = ConsoleColor::DarkGreen;
+
+		bricks.push_back(brick);
+	}
 }
 
 void Game::ResetBall()
@@ -45,14 +52,22 @@ bool Game::Update()
 	if (GetAsyncKeyState(VK_RIGHT) && paddle.x_position < WINDOW_WIDTH - paddle.width)
 		paddle.x_position += 2;
 
+	if (GetAsyncKeyState('D') && paddle.x_position < WINDOW_WIDTH - paddle.width)
+		paddle.x_position += 2;
+
 	if (GetAsyncKeyState(VK_LEFT) && paddle.x_position > 0)
+		paddle.x_position -= 2;
+
+	if (GetAsyncKeyState('A') && paddle.x_position > 0) //added a & d compatability
 		paddle.x_position -= 2;
 
 	if (GetAsyncKeyState(VK_SPACE) & 0x1)
 		ball.moving = !ball.moving;
 
 	if (GetAsyncKeyState('R') & 0x1)
-		Reset();
+		Reset(); 
+
+	
 
 	ball.Update();
 	CheckCollision();
@@ -64,12 +79,35 @@ void Game::Render() const
 {
 	Console::Lock(true);
 	Console::Clear();
-	
+
 	paddle.Draw();
 	ball.Draw();
 
 	// TODO #3 - Update render to render all bricks
-	brick.Draw();
+	for (int count = 0; count < bricks.size(); count++) {
+		bricks[count].Draw();
+	}
+
+	if (Win == true) {
+		Console::SetCursorPosition(
+			Console::WindowWidth() / 2 - 17,
+			Console::WindowHeight() / 2
+		);
+		std::cout << "You Win! Press R to Restart";
+
+		
+	}
+
+	if (Lose == true) {
+		Console::SetCursorPosition(
+			Console::WindowWidth() / 2 - 18,
+			Console::WindowHeight() / 2
+		);
+		std::cout << "You lose. Press 'R' to play again.";
+
+	
+	}
+
 
 	Console::Lock(false);
 }
@@ -77,17 +115,29 @@ void Game::Render() const
 void Game::CheckCollision()
 {
 	// TODO #4 - Update collision to check all bricks
-	if (brick.Contains(ball.x_position + ball.x_velocity, ball.y_position + ball.y_velocity))
-	{
-		brick.color = ConsoleColor(brick.color - 1);
-		ball.y_velocity *= -1;
+	for (int count = 0; count < bricks.size(); count++) {
+		if (bricks[count].Contains(ball.x_position + ball.x_velocity, ball.y_position + ball.y_velocity))
+		{
+			bricks[count].color = ConsoleColor(bricks[count].color - 1);
+			ball.y_velocity *= -1;
 
-		// TODO #5 - If the ball hits the same brick 3 times (color == black), remove it from the vector
-
+			// TODO #5 - If the ball hits the same brick 3 times (color == black), remove it from the vector
+			if (bricks[count].color == ConsoleColor::Black) {
+				bricks.erase(bricks.begin() + count);
+				count--;
+			}
+			
+			break;
+		}
 	}
 
 	// TODO #6 - If no bricks remain, pause ball and display (render) victory text with R to reset
-
+	if (bricks.empty()) {
+		Win = true;
+		ball.x_velocity = 0;
+		ball.y_velocity = 0;
+		
+	}
 
 	if (paddle.Contains(ball.x_position + ball.x_velocity, ball.y_velocity + ball.y_position))
 	{
@@ -95,4 +145,10 @@ void Game::CheckCollision()
 	}
 
 	// TODO #7 - If ball touches bottom of window, pause ball and display (render) defeat text with R to reset
+	if (ball.y_position + ball.y_velocity >= Console::WindowHeight() - 1) {
+		Lose = true;
+		ball.x_velocity = 0;
+		ball.y_velocity = 0;
+	}
+
 }
