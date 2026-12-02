@@ -34,7 +34,7 @@ void Game::CreateBricks(int _numBricks)
 		newBrick.x_position = i * (newBrick.width + 2);
 		newBrick.y_position = 5;
 		newBrick.doubleThick = true;
-		newBrick.color = ConsoleColor::DarkGreen;
+		newBrick.color = ConsoleColor::DarkCyan;
 		bricks.push_back(newBrick);
 	}
 }
