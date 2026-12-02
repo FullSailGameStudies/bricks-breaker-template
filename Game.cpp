@@ -16,9 +16,11 @@ void Game::Reset()
 	paddle.y_position = 30;
 
 	ball.visage = 'O';
-	int numBricks = 5;
 	ball.color = ConsoleColor::Cyan;
 	ResetBall();
+
+	int numBricks = 5;
+	bricks.clear();
 	CreateBricks(numBricks);
 }
 
@@ -78,10 +80,15 @@ void Game::Render() const
 	ball.Draw();
 
 	// TODO #3 - Update render to render all bricks
-	brick.Draw();
+	
+	for (Box brick : bricks)
+	{
+		brick.Draw();
+	}
 
 	Console::Lock(false);
 }
+
 
 void Game::CheckCollision()
 {
