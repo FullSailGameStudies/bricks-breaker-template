@@ -16,16 +16,25 @@ void Game::Reset()
 	paddle.y_position = 30;
 
 	ball.visage = 'O';
+	int numBricks = 5;
 	ball.color = ConsoleColor::Cyan;
 	ResetBall();
+	CreateBricks(numBricks);
+}
 
-	// TODO #2 - Add this brick and 4 more bricks to the vector
-	brick.width = 10;
-	brick.height = 2;
-	brick.x_position = 0;
-	brick.y_position = 5;
-	brick.doubleThick = true;
-	brick.color = ConsoleColor::DarkGreen;
+void Game::CreateBricks(int _numBricks)
+{
+	for (int i = 0; i < _numBricks; ++i)
+	{
+		Box newBrick;
+		newBrick.width = 10;
+		newBrick.height = 2;
+		newBrick.x_position = i * (newBrick.width + 2);
+		newBrick.y_position = 5;
+		newBrick.doubleThick = true;
+		newBrick.color = ConsoleColor::DarkGreen;
+		bricks.push_back(newBrick);
+	}
 }
 
 void Game::ResetBall()
