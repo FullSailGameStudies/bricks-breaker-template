@@ -65,8 +65,11 @@ bool Game::Update()
 	if (GetAsyncKeyState('R') & 0x1)
 		Reset();
 
-	ball.Update();
-	CheckCollision();
+	if (!bricks.empty())
+	{
+		ball.Update();
+		CheckCollision();
+	}
 	return true;
 }
 
@@ -81,9 +84,13 @@ void Game::Render() const
 
 	// TODO #3 - Update render to render all bricks
 	
-	for (Box brick : bricks)
+	for (const Box& brick : bricks)
 	{
 		brick.Draw();
+	}
+
+	if (bricks.empty()) {
+		std::cout << "\n\n\tVictory! Press R to reset.";	
 	}
 
 	Console::Lock(false);
@@ -111,7 +118,10 @@ void Game::CheckCollision()
 		}
 	}
 	// TODO #6 - If no bricks remain, pause ball and display (render) victory text with R to reset
-
+	if (bricks.empty())
+	{
+		ball.moving = false;
+	}
 
 	if (paddle.Contains(ball.x_position + ball.x_velocity, ball.y_velocity + ball.y_position))
 	{
