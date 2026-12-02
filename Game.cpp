@@ -19,13 +19,26 @@ void Game::Reset()
 	ball.color = ConsoleColor::Cyan;
 	ResetBall();
 
+	Box brick;
+
 	// TODO #2 - Add this brick and 4 more bricks to the vector
 	brick.width = 10;
 	brick.height = 2;
-	brick.x_position = 0;
+	brick.x_position = 5;
 	brick.y_position = 5;
 	brick.doubleThick = true;
 	brick.color = ConsoleColor::DarkGreen;
+
+	bricks.clear();
+
+	for (int i = 0; i < 5; i++) {
+
+		bricks.push_back(brick);
+
+		brick.x_position += 15;
+
+	}
+
 }
 
 void Game::ResetBall()
