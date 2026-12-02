@@ -71,12 +71,6 @@ bool Game::Update()
 		CheckCollision();
 	}
 
-	if (ball.y_position >= WINDOW_HEIGHT -1)
-	{
-		ball.moving = false;
-		std::cout << "\n\n\tDefeat! Press R to reset.";
-	}
-
 	return true;
 }
 
@@ -98,6 +92,11 @@ void Game::Render() const
 
 	if (bricks.empty()) {
 		std::cout << "\n\n\tVictory! Press R to reset.";	
+	}
+
+	if (ball.y_position >= WINDOW_HEIGHT - 1)
+	{
+		std::cout << "\n\n\tDefeat! Press R to reset.";
 	}
 
 	Console::Lock(false);
@@ -126,10 +125,20 @@ void Game::CheckCollision()
 	}
 	// TODO #6 - If no bricks remain, pause ball and display (render) victory text with R to reset
 
+	if (bricks.empty())
+	{
+		ball.moving = false;
+	}
+
 	if (paddle.Contains(ball.x_position + ball.x_velocity, ball.y_velocity + ball.y_position))
 	{
 		ball.y_velocity *= -1;
 	}
 
 	// TODO #7 - If ball touches bottom of window, pause ball and display (render) defeat text with R to reset
+	if (ball.y_position >= WINDOW_HEIGHT - 1)
+	{
+		ball.moving = false;
+	}
+
 }
