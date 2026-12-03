@@ -27,7 +27,7 @@ void Game::Reset()
 	brick.x_position = 5;
 	brick.y_position = 5;
 	brick.doubleThick = true;
-	brick.color = ConsoleColor::DarkGreen;
+	brick.color = ConsoleColor::DarkCyan;
 
 	bricks.clear();
 
@@ -88,6 +88,20 @@ void Game::Render() const
 		bricks[i].Draw();
 
 	}
+	
+	if (bricks.empty()) {
+
+		Console::SetCursorPosition(24, 20);
+		std::cout << "You win! Press 'R' to play again.";
+
+	}
+
+	if (ball.y_position == 40) {
+
+		Console::SetCursorPosition(24, 20);
+		std::cout << "You lose. Press 'R' to play again.";
+
+	}
 
 	Console::Lock(false);
 }
@@ -105,12 +119,26 @@ void Game::CheckCollision()
 
 			// TODO #5 - If the ball hits the same brick 3 times (color == black), remove it from the vector
 
+			if (bricks[i].color == ConsoleColor::Black) {
+
+				bricks.erase(bricks.begin() + i);
+				i--;
+
+			}
+
 		}
 
 	}
 
 	// TODO #6 - If no bricks remain, pause ball and display (render) victory text with R to reset
 
+	if (bricks.empty()) {
+
+		ball.moving = false;
+
+		Render();
+
+	}
 
 	if (paddle.Contains(ball.x_position + ball.x_velocity, ball.y_velocity + ball.y_position))
 	{
@@ -118,4 +146,12 @@ void Game::CheckCollision()
 	}
 
 	// TODO #7 - If ball touches bottom of window, pause ball and display (render) defeat text with R to reset
+
+	if (ball.y_position == 40) {
+
+		ball.moving = false;
+		Render();
+
+	}
+
 }
