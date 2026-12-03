@@ -41,6 +41,7 @@ void Game::ResetBall()
 	ball.x_velocity = rand() % 2 ? 1 : -1;
 	ball.y_velocity = -1;
 	ball.moving = false;
+	victory = false;
 }
 
 bool Game::Update()
@@ -77,7 +78,11 @@ void Game::Render() const
 	// TODO #3 - Update render to render all bricks
 	for (const Box& brick : bricks)
 		brick.Draw();
-
+	if (victory)
+	{
+		Console::SetCursorPosition(25, 15);
+		std::cout << "YOU WIN! Press R to reset";
+	}
 	Console::Lock(false);
 }
 
@@ -100,7 +105,11 @@ void Game::CheckCollision()
 	}
 
 	// TODO #6 - If no bricks remain, pause ball and display (render) victory text with R to reset
-
+	if (bricks.empty())
+	{
+		ball.moving = false;
+		victory = true;
+	}
 
 	if (paddle.Contains(ball.x_position + ball.x_velocity, ball.y_velocity + ball.y_position))
 	{
