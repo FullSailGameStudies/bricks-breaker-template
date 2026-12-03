@@ -42,6 +42,7 @@ void Game::ResetBall()
 	ball.y_velocity = -1;
 	ball.moving = false;
 	victory = false;
+	defeat = false;
 }
 
 bool Game::Update()
@@ -55,7 +56,7 @@ bool Game::Update()
 	if (GetAsyncKeyState(VK_LEFT) && paddle.x_position > 0)
 		paddle.x_position -= 2;
 
-	if (GetAsyncKeyState(VK_SPACE) & 0x1)
+	if (GetAsyncKeyState(VK_SPACE) & 0x1) && !victory && !defeat)
 		ball.moving = !ball.moving;
 
 	if (GetAsyncKeyState('R') & 0x1)
@@ -82,6 +83,11 @@ void Game::Render() const
 	{
 		Console::SetCursorPosition(25, 15);
 		std::cout << "YOU WIN! Press R to reset";
+	}
+	if (defeat)
+	{
+		Console::SetCursorPosition(25, 15);
+		std::cout << "YOU LOSE! Press R to reset";
 	}
 	Console::Lock(false);
 }
@@ -117,4 +123,9 @@ void Game::CheckCollision()
 	}
 
 	// TODO #7 - If ball touches bottom of window, pause ball and display (render) defeat text with R to reset
+	if (ball.y_position >= WINDOW_HEIGHT - 1)
+	{
+		ball.moving = false;
+		defeat = true;
+	}
 }
