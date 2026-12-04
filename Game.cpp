@@ -96,7 +96,8 @@ void Game::Render() const
 	{
 		Console::SetCursorPosition(20, 15);
 		Console::ForegroundColor(ConsoleColor::Green);
-		std::cout << "Victory! Press R to reset.";
+		std::cout << "You win! Press R to reset.";
+		Console::ResetColor();
 	}
 
 	// Render defeat text if the game is lost
@@ -104,7 +105,8 @@ void Game::Render() const
 	{
 		Console::SetCursorPosition(20, 15);
 		Console::ForegroundColor(ConsoleColor::Red);
-		std::cout << "Defeat! Press R to reset.";
+		std::cout << "You lose! Press R to reset.";
+		Console::ResetColor();
 	}
 
 	Console::Lock(false);
@@ -147,7 +149,7 @@ void Game::CheckCollision()
 
 	// TODO #7 - If ball touches bottom of window, pause ball and display (render) defeat text with R to reset
 
-	if (ball.y_position + ball.y_velocity > paddle.y_position)
+	if (ball.y_position + ball.y_velocity >= paddle.y_position) // Check if the ball has reached the bottom of the window
 	{
 		gameLost = true;
 		ball.moving = false;
