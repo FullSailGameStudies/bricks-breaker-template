@@ -8,6 +8,10 @@ Game::Game()
 
 void Game::Reset()
 {
+	// Reset the game state
+	gameWon = false;
+	gameLost = false;
+
 	Console::SetWindowSize(WINDOW_WIDTH, WINDOW_HEIGHT);
 	Console::CursorVisible(false);
 	paddle.width = 12;
@@ -87,6 +91,14 @@ void Game::Render() const
 		brick.Draw();
 	}
 
+	// Render victory text if the game is won
+	if (gameWon)
+	{
+		Console::SetCursorPosition(20, 15);
+		Console::ForegroundColor(ConsoleColor::Green);
+		std::cout << "Victory! Press R to reset.";
+	}
+
 	Console::Lock(false);
 }
 
@@ -112,6 +124,12 @@ void Game::CheckCollision()
 	}
 
 	// TODO #6 - If no bricks remain, pause ball and display (render) victory text with R to reset
+
+	if (bricks.empty())
+	{
+		gameWon = true;
+		ball.moving = false;
+	}
 
 
 	if (paddle.Contains(ball.x_position + ball.x_velocity, ball.y_velocity + ball.y_position))
