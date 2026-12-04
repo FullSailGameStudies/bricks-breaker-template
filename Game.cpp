@@ -20,18 +20,24 @@ void Game::Reset()
 	ResetBall();
 
 	// TODO #2 - Add this brick and 4 more bricks to the vector
+
 	bricks.clear(); // Reset the vector to ensure it starts empty
 
+	// Create 5 bricks and add them to the vector
 	for (int i = 0; i < 5; i++)
 	{
-		Box brick;
+		Box brick; // Create a new brick for each iteration
 
 		brick.width = 10;
 		brick.height = 2;
+
 		brick.x_position = i * 12; // new position for each brick in the vector
 		brick.y_position = 5;
+
 		brick.doubleThick = true;
 		brick.color = ConsoleColor::DarkGreen;
+
+		bricks.push_back(brick); // Add the new brick to the vector
 	}
 }
 
