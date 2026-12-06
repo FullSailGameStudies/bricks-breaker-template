@@ -24,7 +24,7 @@ int main()
 
 		if (GetAsyncKeyState(VK_DOWN) & 0x1)
 			frameTimer+=5;
-
+		//testng for dev
 		auto end = steady_clock::now();
 		auto durationMS = duration_cast<milliseconds>(end - start);
 		auto timeLeft = frameTimer - durationMS.count();
