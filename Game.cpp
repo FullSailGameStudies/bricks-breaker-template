@@ -96,18 +96,27 @@ void Game::Render() const
 void Game::CheckCollision()
 {
 	// TODO #4 - Update collision to check all bricks
-	for (Box& brick : bricks) {
+	for (Box& brick : bricks) 
+	 {
 		if (brick.Contains(ball.x_position + ball.x_velocity, ball.y_position + ball.y_velocity))
 		{
 			brick.color = ConsoleColor(brick.color - 1);
 			ball.y_velocity *= -1;
 
 			// TODO #5 - If the ball hits the same brick 3 times (color == black), remove it from the vector
-
+			if (brick.color == ConsoleColor::Black)
+			{
+				
+			}
 		}
 	}
 	// TODO #6 - If no bricks remain, pause ball and display (render) victory text with R to reset
-
+	if (bricks.empty())
+	{
+		ball.moving = false;
+		Console::SetCursorPosition(25, 20);
+		std::cout << "YOU WIN! Press R to reset";
+	}
 
 	if (paddle.Contains(ball.x_position + ball.x_velocity, ball.y_velocity + ball.y_position))
 	{
@@ -115,4 +124,10 @@ void Game::CheckCollision()
 	}
 
 	// TODO #7 - If ball touches bottom of window, pause ball and display (render) defeat text with R to reset
+	if (ball.y_position >= WINDOW_HEIGHT)
+	{
+		ball.moving = false;
+		Console::SetCursorPosition(25, 20);
+		std::cout << "YOU LOSE! Press R to reset";
+	}
 }

@@ -161,6 +161,7 @@ void Console::Show(int x, int y, wchar_t symbol)
 
 void Console::DrawBox(int left, int top, int width, int height, bool dbl)
 {
+	//how is this done
 	wchar_t const* SingleLine = L"┌─┐│└┘",
 		* DoubleLine = L"╔═╗║╚╝",
 		* Set = dbl ? DoubleLine : SingleLine;
